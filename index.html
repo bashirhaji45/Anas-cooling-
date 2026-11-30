@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#071b35">
+  <title>Anas Cooling System | إدارة الصيانة</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-slate-950 text-slate-100">
+<div class="app-shell">
+  <aside id="sidebar" class="sidebar">
+    <div class="brand">
+      <img src="assets/anas-logo.jpg" alt="شعار أنس للتبريد والتكييف">
+      <div><strong>ANAS COOLING</strong><small>نظام إدارة الصيانة</small></div>
+    </div>
+    <nav class="nav-list">
+      <button class="nav-link active" data-page="dashboard"><span>▦</span> لوحة التحكم</button>
+      <button class="nav-link" data-page="jobs"><span>🛠</span> طلبات الصيانة <b id="navJobs">0</b></button>
+      <button class="nav-link" data-page="customers"><span>♙</span> العملاء</button>
+      <button class="nav-link" data-page="devices"><span>▣</span> الأجهزة</button>
+      <button class="nav-link" data-page="inventory"><span>▤</span> قطع الغيار</button>
+      <button class="nav-link" data-page="expenses"><span>↘</span> المصروفات</button>
+      <button class="nav-link" data-page="reports"><span>▥</span> التقارير</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="side-note"><span class="pulse"></span><div><b>النظام جاهز</b><small>حفظ تلقائي على هذا الجهاز</small></div></div>
+      <button class="nav-link" data-page="settings"><span>⚙</span> الإعدادات والنسخ الاحتياطي</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button id="menuBtn" class="icon-btn mobile-only" aria-label="القائمة">☰</button>
+      <div><div class="eyebrow">مرحباً بك في</div><h1 id="pageTitle">لوحة التحكم</h1></div>
+      <div class="top-actions"><span class="today" id="today"></span><button class="primary-btn" id="quickJob">＋ طلب صيانة جديد</button></div>
+    </header>
+
+    <section class="page active" id="page-dashboard">
+      <div class="welcome-card">
+        <div><span class="eyebrow">ANAS COOLING SYSTEM</span><h2>إدارة شغلك… بصورة أوضح</h2><p>تابع العملاء والأجهزة وطلبات الصيانة والمدفوعات من مكان واحد.</p></div>
+        <img src="assets/anas-logo.jpg" alt="">
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card"><div class="stat-icon blue">🛠</div><span>إجمالي طلبات الصيانة</span><strong id="statJobs">0</strong><small>كل الطلبات المسجلة</small></article>
+        <article class="stat-card"><div class="stat-icon cyan">⏳</div><span>طلبات قيد التنفيذ</span><strong id="statPending">0</strong><small>تحتاج إلى متابعة</small></article>
+        <article class="stat-card"><div class="stat-icon violet">♙</div><span>عدد العملاء</span><strong id="statCustomers">0</strong><small>عميل مسجل</small></article>
+        <article class="stat-card"><div class="stat-icon green">💵</div><span>المبالغ المحصلة</span><strong id="statRevenue">0</strong><small>جنيه سوداني</small></article>
+      </div>
+      <div class="content-grid">
+        <div class="panel"><div class="panel-head"><div><h3>أحدث طلبات الصيانة</h3><p>آخر الطلبات التي تم تسجيلها</p></div><button class="text-btn" data-goto="jobs">عرض الكل ←</button></div><div class="table-wrap"><table><thead><tr><th>رقم الطلب</th><th>العميل</th><th>الجهاز</th><th>الحالة</th><th>التكلفة</th></tr></thead><tbody id="recentJobs"></tbody></table></div><div class="empty" id="recentEmpty">لا توجد طلبات حتى الآن. أضف أول طلب صيانة.</div></div>
+        <div class="panel"><div class="panel-head"><div><h3>ملخص سريع</h3><p>نظرة على حركة المحل</p></div></div><div class="quick-list"><div><span>الأجهزة المسجلة</span><b id="statDevices">0</b></div><div><span>طلبات مكتملة</span><b id="statDone">0</b></div><div><span>المبالغ المتبقية</span><b id="statDue">0 ج.س</b></div><div><span>المصروفات المسجلة</span><b id="statExpenses">0 ج.س</b></div></div><button class="outline-btn full" data-goto="reports">فتح التقارير</button></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-jobs">
+      <div class="section-toolbar"><div><h2>طلبات الصيانة</h2><p>سجّل الأعطال وتابع حالة كل جهاز حتى التسليم.</p></div><button class="primary-btn" id="addJob">＋ إضافة طلب</button></div>
+      <div class="filters"><input id="jobSearch" placeholder="ابحث برقم الطلب أو اسم العميل أو الجهاز…"><select id="jobFilter"><option value="">كل الحالات</option><option>تم الاستلام</option><option>قيد الفحص</option><option>قيد الصيانة</option><option>مكتملة</option><option>تم التسليم</option><option>ملغاة</option></select></div>
+      <div class="panel"><div class="table-wrap"><table><thead><tr><th>رقم الطلب</th><th>التاريخ</th><th>العميل</th><th>الجهاز والعطل</th><th>الفني</th><th>الحالة</th><th>التكلفة</th><th>إجراء</th></tr></thead><tbody id="jobsTable"></tbody></table></div><div class="empty" id="jobsEmpty">لا توجد طلبات مطابقة.</div></div>
+    </section>
+
+    <section class="page" id="page-customers">
+      <div class="section-toolbar"><div><h2>العملاء</h2><p>بيانات العملاء وسجل أجهزتهم وصيانتهم.</p></div><button class="primary-btn" id="addCustomer">＋ إضافة عميل</button></div>
+      <div class="filters"><input id="customerSearch" placeholder="ابحث باسم العميل أو رقم الهاتف…"></div>
+      <div class="panel"><div class="table-wrap"><table><thead><tr><th>الاسم</th><th>الهاتف</th><th>العنوان</th><th>عدد الطلبات</th><th>ملاحظات</th><th>إجراء</th></tr></thead><tbody id="customersTable"></tbody></table></div><div class="empty" id="customersEmpty">لم تتم إضافة عملاء بعد.</div></div>
+    </section>
+
+    <section class="page" id="page-devices">
+      <div class="section-toolbar"><div><h2>الأجهزة</h2><p>سجل الأجهزة التابعة للعملاء ومعلوماتها.</p></div><button class="primary-btn" id="addDevice">＋ إضافة جهاز</button></div>
+      <div class="filters"><input id="deviceSearch" placeholder="ابحث بنوع الجهاز أو الماركة أو العميل…"></div>
+      <div class="panel"><div class="table-wrap"><table><thead><tr><th>نوع الجهاز</th><th>الماركة / الموديل</th><th>العميل</th><th>الرقم التسلسلي</th><th>ملاحظات</th><th>إجراء</th></tr></thead><tbody id="devicesTable"></tbody></table></div><div class="empty" id="devicesEmpty">لا توجد أجهزة مسجلة.</div></div>
+    </section>
+
+    <section class="page" id="page-inventory">
+      <div class="section-toolbar"><div><h2>قطع الغيار والمخزون</h2><p>تابع الكميات وتكلفة القطع وأسعار بيعها.</p></div><button class="primary-btn" id="addPart">＋ إضافة قطعة</button></div>
+      <div class="panel"><div class="table-wrap"><table><thead><tr><th>اسم القطعة</th><th>الكود</th><th>الكمية</th><th>سعر الشراء</th><th>سعر البيع</th><th>إجراء</th></tr></thead><tbody id="partsTable"></tbody></table></div><div class="empty" id="partsEmpty">المخزون فارغ.</div></div>
+    </section>
+
+    <section class="page" id="page-expenses">
+      <div class="section-toolbar"><div><h2>المصروفات</h2><p>سجل مصروفات المحل لتكون حساباتك واضحة.</p></div><button class="primary-btn" id="addExpense">＋ تسجيل مصروف</button></div>
+      <div class="panel"><div class="table-wrap"><table><thead><tr><th>التاريخ</th><th>البند</th><th>التفاصيل</th><th>المبلغ</th><th>إجراء</th></tr></thead><tbody id="expensesTable"></tbody></table></div><div class="empty" id="expensesEmpty">لا توجد مصروفات مسجلة.</div></div>
+    </section>
+
+    <section class="page" id="page-reports">
+      <div class="section-toolbar"><div><h2>التقارير المالية</h2><p>ملخص الإيرادات والمبالغ المستحقة والمصروفات.</p></div><button class="outline-btn" id="printReport">طباعة التقرير</button></div>
+      <div class="stats-grid report-stats"><article class="stat-card"><span>إجمالي قيمة الصيانة</span><strong id="reportTotal">0</strong><small>جنيه سوداني</small></article><article class="stat-card"><span>المحصل</span><strong id="reportPaid">0</strong><small>جنيه سوداني</small></article><article class="stat-card"><span>المتبقي على العملاء</span><strong id="reportDue">0</strong><small>جنيه سوداني</small></article><article class="stat-card"><span>المصروفات</span><strong id="reportExpense">0</strong><small>جنيه سوداني</small></article></div>
+      <div class="panel"><h3>ملخص الحسابات</h3><div class="quick-list"><div><span>صافي الحركة (المحصل − المصروفات)</span><b id="reportNet">0 ج.س</b></div><div><span>عدد الطلبات المكتملة</span><b id="reportCompleted">0</b></div><div><span>عدد الطلبات غير المسلّمة</span><b id="reportOpen">0</b></div></div><p class="hint">الأرقام محسوبة من البيانات المسجلة في هذا النظام.</p></div>
+    </section>
+
+    <section class="page" id="page-settings">
+      <div class="section-toolbar"><div><h2>الإعدادات والنسخ الاحتياطي</h2><p>حافظ على بيانات المحل وصدّر نسخة احتياطية.</p></div></div>
+      <div class="panel" style="margin-bottom:15px"><h3>وضع التشغيل التجريبي</h3><p class="hint">النظام يعمل حالياً دون Firebase. البيانات تُحفظ على هذا المتصفح والجهاز فقط. استخدم النسخ الاحتياطي بانتظام.</p><span class="status progress">وضع محلي – بدون تسجيل دخول</span></div><div class="settings-grid"><div class="panel"><h3>بيانات المحل</h3><label>اسم المحل<input id="shopName" value="Anas Cooling System"></label><label>رقم الهاتف<input id="shopPhone" placeholder="أدخل رقم المحل"></label><label>العنوان<input id="shopAddress" placeholder="عنوان المحل"></label><button class="primary-btn" id="saveSettings">حفظ الإعدادات</button></div><div class="panel"><h3>النسخ الاحتياطي</h3><p class="hint">نزّل ملف JSON يحتوي على العملاء والأجهزة وطلبات الصيانة والمخزون والمصروفات.</p><button class="primary-btn full" id="backupBtn">⬇ تنزيل نسخة احتياطية</button><label class="upload-label">استعادة نسخة احتياطية<input type="file" id="restoreFile" accept=".json,application/json"></label><p class="hint warning">تنبيه: الاستعادة تستبدل البيانات الحالية بالبيانات الموجودة في النسخة.</p></div></div>
+      <div class="panel danger-zone"><h3>إعادة ضبط البيانات</h3><p class="hint">هذا الإجراء يحذف كل البيانات المحفوظة على هذا الجهاز.</p><button class="danger-btn" id="resetBtn">حذف جميع البيانات</button></div>
+    </section>
+    <footer>© <span id="year"></span> Anas Cooling System · نظام إدارة الصيانة</footer>
+  </main>
+</div>
+
+<div id="modal" class="modal hidden"><div class="modal-backdrop" data-close></div><div class="modal-card"><div class="modal-head"><h3 id="modalTitle">إضافة</h3><button class="icon-btn" data-close>✕</button></div><form id="modalForm"><div id="modalFields" class="form-grid"></div><div class="modal-actions"><button type="button" class="outline-btn" data-close>إلغاء</button><button class="primary-btn" type="submit">حفظ البيانات</button></div></form></div></div>
+<div id="toast" class="toast"></div>
+<script src="app.js" defer></script>
+</body></html>
